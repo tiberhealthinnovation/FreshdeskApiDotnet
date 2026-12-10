@@ -20,7 +20,7 @@ public interface IFreshdeskTicketFieldsClient
     /// A list of all configured ticket fields, note that this API is not
     /// paged so an entire list is returned every time.
     /// </returns>
-    Task<List<TicketField>> ListAllTicketFieldsAsync(
+    public Task<List<TicketField>> ListAllTicketFieldsAsync(
         CancellationToken cancellationToken = default);
 
     /// <summary>
@@ -36,7 +36,7 @@ public interface IFreshdeskTicketFieldsClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The complete ticket field information</returns>
-    Task<TicketField> ViewTicketFieldAsync(
+    public Task<TicketField> ViewTicketFieldAsync(
         long ticketFieldId,
         CancellationToken cancellationToken = default);
 
@@ -51,7 +51,7 @@ public interface IFreshdeskTicketFieldsClient
     /// </param>
     ///
     /// <param name="cancellationToken"></param>
-    Task DeleteTicketFieldAsync(
+    public Task DeleteTicketFieldAsync(
         long ticketFieldId,
         CancellationToken cancellationToken = default);
 
@@ -63,7 +63,7 @@ public interface IFreshdeskTicketFieldsClient
     /// <param name="request"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task<TicketField> CreateTicketFieldAsync(
+    public Task<TicketField> CreateTicketFieldAsync(
         CreateTicketFieldRequest request,
         CancellationToken cancellationToken = default);
 
@@ -84,7 +84,7 @@ public interface IFreshdeskTicketFieldsClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The newly updated ticket field</returns>
-    Task<TicketField> UpdateTicketFieldAsync(
+    public Task<TicketField> UpdateTicketFieldAsync(
         long ticketFieldId,
         UpdateTicketFieldRequest request,
         CancellationToken cancellationToken = default);
@@ -105,7 +105,7 @@ public interface IFreshdeskTicketFieldsClient
     /// All the sections in a single list (since the API is not
     /// paged)
     /// </returns>
-    Task<List<Section>> ListAllSectionsAsync(
+    public Task<List<Section>> ListAllSectionsAsync(
         long ticketFieldId,
         CancellationToken cancellationToken = default);
 
@@ -128,7 +128,7 @@ public interface IFreshdeskTicketFieldsClient
     /// <returns>
     /// All details about the section
     /// </returns>
-    Task<Section> ViewSectionAsync(
+    public Task<Section> ViewSectionAsync(
         long ticketFieldId,
         long sectionId,
         CancellationToken cancellationToken = default);
@@ -146,7 +146,7 @@ public interface IFreshdeskTicketFieldsClient
     /// <param name="sectionId"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    Task DeleteSectionAsync(
+    public Task DeleteSectionAsync(
         long ticketFieldId,
         long sectionId,
         CancellationToken cancellationToken = default);
@@ -168,7 +168,7 @@ public interface IFreshdeskTicketFieldsClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The newly created section</returns>
-    Task<Section> CreateSectionAsync(
+    public Task<Section> CreateSectionAsync(
         long ticketFieldId,
         CreateSectionRequest request,
         CancellationToken cancellationToken = default);
@@ -194,7 +194,7 @@ public interface IFreshdeskTicketFieldsClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The updated section</returns>
-    Task<Section> UpdateSectionAsync(
+    public Task<Section> UpdateSectionAsync(
         long ticketFieldId,
         long sectionId,
         UpdateSectionRequest request,

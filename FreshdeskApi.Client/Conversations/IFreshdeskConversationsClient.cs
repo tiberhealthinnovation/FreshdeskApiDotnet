@@ -24,7 +24,7 @@ public interface IFreshdeskConversationsClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The full conversation entry</returns>
-    Task<ConversationEntry> CreateReplyAsync(
+    public Task<ConversationEntry> CreateReplyAsync(
         long ticketId,
         CreateReplyRequest request,
         CancellationToken cancellationToken = default);
@@ -46,7 +46,7 @@ public interface IFreshdeskConversationsClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The full conversation entry</returns>
-    Task<ConversationEntry> CreateNoteAsync(
+    public Task<ConversationEntry> CreateNoteAsync(
         long ticketId,
         CreateNoteRequest request,
         CancellationToken cancellationToken = default);
@@ -60,7 +60,7 @@ public interface IFreshdeskConversationsClient
     /// <param name="conversationEntryId">The entry to delete</param>
     ///
     /// <param name="cancellationToken"></param>
-    Task DeleteConversationEntryAsync(
+    public Task DeleteConversationEntryAsync(
         long conversationEntryId,
         CancellationToken cancellationToken = default);
 
@@ -81,7 +81,7 @@ public interface IFreshdeskConversationsClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The updated note</returns>
-    Task<ConversationEntry> UpdateNoteAsync(
+    public Task<ConversationEntry> UpdateNoteAsync(
         long conversationEntryId,
         UpdateNoteRequest request,
         CancellationToken cancellationToken = default);

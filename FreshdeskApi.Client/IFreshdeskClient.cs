@@ -17,31 +17,31 @@ namespace FreshdeskApi.Client;
 
 public interface IFreshdeskClient
 {
-    IFreshdeskTicketClient Tickets { get; }
+    public IFreshdeskTicketClient Tickets { get; }
 
-    IFreshdeskContactClient Contacts { get; }
+    public IFreshdeskContactClient Contacts { get; }
 
-    IFreshdeskGroupClient Groups { get; }
+    public IFreshdeskGroupClient Groups { get; }
 
-    IFreshdeskRoleClient Roles { get; }
+    public IFreshdeskRoleClient Roles { get; }
 
-    IFreshdeskProductClient Products { get; }
+    public IFreshdeskProductClient Products { get; }
 
-    IFreshdeskMeClient Me { get; }
+    public IFreshdeskMeClient Me { get; }
 
-    IFreshdeskAgentClient Agents { get; }
+    public IFreshdeskAgentClient Agents { get; }
 
-    IFreshdeskCompaniesClient Companies { get; }
+    public IFreshdeskCompaniesClient Companies { get; }
 
-    IFreshdeskSolutionClient Solutions { get; }
+    public IFreshdeskSolutionClient Solutions { get; }
 
-    IFreshdeskTicketFieldsClient TicketFields { get; }
+    public IFreshdeskTicketFieldsClient TicketFields { get; }
 
-    IFreshdeskConversationsClient Conversations { get; }
+    public IFreshdeskConversationsClient Conversations { get; }
 
-    IFreshdeskChannelApiClient ChannelApi { get; }
+    public IFreshdeskChannelApiClient ChannelApi { get; }
 
-    IFreshdeskAttachmentsClient Attachments { get; }
+    public IFreshdeskAttachmentsClient Attachments { get; }
 
-    IFreshdeskCustomObjectClient CustomObjects { get; }
+    public IFreshdeskCustomObjectClient CustomObjects { get; }
 }

@@ -28,7 +28,7 @@ public interface IFreshdeskSolutionClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The full group information</returns>
-    Task<Category> ViewCategoryAsync(
+    public Task<Category> ViewCategoryAsync(
         long categoryId,
         string? languageCode = null,
         CancellationToken cancellationToken = default);
@@ -52,7 +52,7 @@ public interface IFreshdeskSolutionClient
     /// The full set of categories, this request is paged and iterating to the
     /// next entry may cause a new API call to get the next page.
     /// </returns>
-    IAsyncEnumerable<Category> ListAllCategoriesAsync(
+    public IAsyncEnumerable<Category> ListAllCategoriesAsync(
         string? languageCode = null,
         IListPaginationConfiguration? pagingConfiguration = null,
         CancellationToken cancellationToken = default);
@@ -71,7 +71,7 @@ public interface IFreshdeskSolutionClient
     /// </param>
     ///
     /// <param name="cancellationToken"></param>
-    Task DeleteCategoryAsync(
+    public Task DeleteCategoryAsync(
         long categoryId,
         CancellationToken cancellationToken = default);
 
@@ -91,7 +91,7 @@ public interface IFreshdeskSolutionClient
     ///
     /// <returns>The contents of the category after the update</returns>
     [Obsolete("Use " + nameof(UpdateCategoryAsync) + " with languageCode parameter instead.")]
-    Task<Category> UpdateCategoryAsync(
+    public Task<Category> UpdateCategoryAsync(
         long categoryId,
         UpdateCategoryRequest request,
         CancellationToken cancellationToken = default) => UpdateCategoryAsync(categoryId, languageCode: null, request, cancellationToken);
@@ -119,7 +119,7 @@ public interface IFreshdeskSolutionClient
     ///
     /// <returns>The contents of the category after the update</returns>
     [Obsolete("Use " + nameof(UpdateCategoryAsync) + " with languageCode parameter on second position instead.")]
-    Task<Category> UpdateCategoryAsync(
+    public Task<Category> UpdateCategoryAsync(
         long categoryId,
         UpdateCategoryRequest request,
         string? languageCode = null,
@@ -147,7 +147,7 @@ public interface IFreshdeskSolutionClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The contents of the category after the update</returns>
-    Task<Category> UpdateCategoryAsync(
+    public Task<Category> UpdateCategoryAsync(
         long categoryId,
         string? languageCode,
         UpdateCategoryRequest request,
@@ -165,7 +165,7 @@ public interface IFreshdeskSolutionClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The contents of the category including it's new id</returns>
-    Task<Category> CreateCategoryAsync(
+    public Task<Category> CreateCategoryAsync(
         CreateCategoryRequest request,
         CancellationToken cancellationToken = default);
 
@@ -214,7 +214,7 @@ public interface IFreshdeskSolutionClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The full folder information in default language</returns>
-    Task<Folder> GetFolderAsync(
+    public Task<Folder> GetFolderAsync(
         long folderId,
         string? languageCode = null,
         CancellationToken cancellationToken = default);
@@ -243,7 +243,7 @@ public interface IFreshdeskSolutionClient
     /// The full set of folders, this request is paged and iterating to the
     /// next entry may cause a new API call to get the next page.
     /// </returns>
-    IAsyncEnumerable<Folder> GetAllFoldersInCategoryAsync(
+    public IAsyncEnumerable<Folder> GetAllFoldersInCategoryAsync(
         long categoryId,
         string? languageCode = null,
         IListPaginationConfiguration? pagingConfiguration = null,
@@ -263,7 +263,7 @@ public interface IFreshdeskSolutionClient
     /// </param>
     ///
     /// <param name="cancellationToken"></param>
-    Task DeleteFolderAsync(
+    public Task DeleteFolderAsync(
         long folderId,
         CancellationToken cancellationToken = default);
 
@@ -284,7 +284,7 @@ public interface IFreshdeskSolutionClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The created folder object</returns>
-    Task<Folder> CreateFolderAsync(
+    public Task<Folder> CreateFolderAsync(
         long categoryId,
         CreateFolderRequest request,
         CancellationToken cancellationToken = default);
@@ -311,7 +311,7 @@ public interface IFreshdeskSolutionClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The translated folder</returns>
-    Task<Folder> CreateFolderTranslationAsync(
+    public Task<Folder> CreateFolderTranslationAsync(
         long folderId,
         string languageCode,
         CreateFolderRequest request,
@@ -345,7 +345,7 @@ public interface IFreshdeskSolutionClient
     /// The updated folder information (translated if the language code
     /// was set)
     /// </returns>
-    Task<Folder> UpdateFolderAsync(
+    public Task<Folder> UpdateFolderAsync(
         long folderId,
         UpdateFolderRequest request,
         string? languageCode = null,
@@ -368,7 +368,7 @@ public interface IFreshdeskSolutionClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The newly created article with ID filled in.</returns>
-    Task<Article> CreateArticleAsync(
+    public Task<Article> CreateArticleAsync(
         long folderId,
         CreateArticleRequest request,
         CancellationToken cancellationToken = default);
@@ -395,7 +395,7 @@ public interface IFreshdeskSolutionClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The newly translated article</returns>
-    Task<Article> CreateArticleTranslationAsync(
+    public Task<Article> CreateArticleTranslationAsync(
         long articleId,
         string languageCode,
         CreateArticleRequest request,
@@ -426,7 +426,7 @@ public interface IFreshdeskSolutionClient
     /// The updated article (translated if languageCode is passed)
     /// </returns>
     [Obsolete("Use " + nameof(UpdateArticleAsync) + " with languageCode parameter on second position instead.")]
-    Task<Article> UpdateArticleAsync(
+    public Task<Article> UpdateArticleAsync(
         long articleId,
         UpdateArticleRequest request,
         string? languageCode = null,
@@ -456,7 +456,7 @@ public interface IFreshdeskSolutionClient
     /// <returns>
     /// The updated article (translated if languageCode is passed)
     /// </returns>
-    Task<Article> UpdateArticleAsync(
+    public Task<Article> UpdateArticleAsync(
         long articleId,
         string? languageCode,
         UpdateArticleRequest request,
@@ -480,7 +480,7 @@ public interface IFreshdeskSolutionClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The full article in the requested language</returns>
-    Task<Article> ViewArticleAsync(
+    public Task<Article> ViewArticleAsync(
         long articleId,
         string? languageCode = null,
         CancellationToken cancellationToken = default);
@@ -507,7 +507,7 @@ public interface IFreshdeskSolutionClient
     /// The full set of articles, this request is paged and iterating to the
     /// next entry may cause a new API call to get the next page.
     /// </returns>
-    IAsyncEnumerable<Article> ListArticlesInFolderAsync(
+    public IAsyncEnumerable<Article> ListArticlesInFolderAsync(
         long folderId,
         string? languageCode = null,
         IListPaginationConfiguration? pagingConfiguration = null,
@@ -524,7 +524,7 @@ public interface IFreshdeskSolutionClient
     /// </param>
     ///
     /// <param name="cancellationToken"></param>
-    Task DeleteArticleAsync(
+    public Task DeleteArticleAsync(
         long articleId,
         CancellationToken cancellationToken = default);
 
@@ -545,7 +545,7 @@ public interface IFreshdeskSolutionClient
     /// An IAsyncEnumerable which can be iterated over to return all
     /// solutions matching the term.
     /// </returns>
-    IAsyncEnumerable<Article> SearchSolutionsAsync(
+    public IAsyncEnumerable<Article> SearchSolutionsAsync(
         string termUnencoded,
         IListPaginationConfiguration? pagingConfiguration = null,
         CancellationToken cancellationToken = default);

@@ -28,7 +28,7 @@ public interface IFreshdeskTicketClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The full ticket information</returns>
-    Task<Ticket> ViewTicketAsync(
+    public Task<Ticket> ViewTicketAsync(
         long ticketId,
         ViewTicketIncludes? includes = default,
         CancellationToken cancellationToken = default);
@@ -54,7 +54,7 @@ public interface IFreshdeskTicketClient
     /// therefore if there are multiple pages of results iterating to the next item
     /// may cause an API call.
     /// </returns>
-    IAsyncEnumerable<Ticket> ListAllTicketsAsync(
+    public IAsyncEnumerable<Ticket> ListAllTicketsAsync(
         ListAllTicketsRequest listAllTicketsRequest,
         IListPaginationConfiguration? pagingConfiguration = null,
         CancellationToken cancellationToken = default);
@@ -79,7 +79,7 @@ public interface IFreshdeskTicketClient
     /// therefore if there are multiple pages of results iterating to the next item
     /// may cause an API call.
     /// </returns>
-    IAsyncEnumerable<Ticket> FilterTicketsAsync(
+    public IAsyncEnumerable<Ticket> FilterTicketsAsync(
         string encodedQuery,
         IPageBasedPaginationConfiguration? pagingConfiguration = null,
         CancellationToken cancellationToken = default);
@@ -99,7 +99,7 @@ public interface IFreshdeskTicketClient
     /// <returns>
     /// The newly created ticket with its ID included.
     /// </returns>
-    Task<Ticket> CreateTicketAsync(
+    public Task<Ticket> CreateTicketAsync(
         CreateTicketRequest createTicketRequest,
         CancellationToken cancellationToken = default);
 
@@ -118,7 +118,7 @@ public interface IFreshdeskTicketClient
     /// <returns>
     /// The newly created ticket with its ID included.
     /// </returns>
-    Task<Ticket> CreateOutboundEmailAsync(
+    public Task<Ticket> CreateOutboundEmailAsync(
         CreateOutboundEmailRequest createOutboundEmailRequest,
         CancellationToken cancellationToken = default);
 
@@ -141,7 +141,7 @@ public interface IFreshdeskTicketClient
     /// <returns>
     /// The updated ticket with all the new values as seen by the API.
     /// </returns>
-    Task<Ticket> UpdateTicketAsync(
+    public Task<Ticket> UpdateTicketAsync(
         long ticketId,
         UpdateTicketRequest updateTicketRequest,
         CancellationToken cancellationToken = default);
@@ -157,7 +157,7 @@ public interface IFreshdeskTicketClient
     /// </param>
     ///
     /// <param name="cancellationToken"></param>
-    Task DeleteTicketAsync(
+    public Task DeleteTicketAsync(
         long ticketId,
         CancellationToken cancellationToken = default);
 
@@ -172,7 +172,7 @@ public interface IFreshdeskTicketClient
     /// </param>
     ///
     /// <param name="cancellationToken"></param>
-    Task RestoreTicketAsync(
+    public Task RestoreTicketAsync(
         long ticketId,
         CancellationToken cancellationToken = default);
 
@@ -202,7 +202,7 @@ public interface IFreshdeskTicketClient
     /// from the API can be paged this is async and iterating to the next
     /// entry may cause another API call if there are several pages.
     /// </returns>
-    IAsyncEnumerable<ConversationEntry> GetTicketConversationsAsync(
+    public IAsyncEnumerable<ConversationEntry> GetTicketConversationsAsync(
         long ticketId,
         IListPaginationConfiguration? pagingConfiguration = null,
         CancellationToken cancellationToken = default);
@@ -233,7 +233,7 @@ public interface IFreshdeskTicketClient
     /// from the API can be paged this is async and iterating to the next
     /// entry may cause another API call if there are several pages.
     /// </returns>
-    IAsyncEnumerable<TimeEntry> GetTicketTimeEntriesAsync(
+    public IAsyncEnumerable<TimeEntry> GetTicketTimeEntriesAsync(
         long ticketId,
         IListPaginationConfiguration? pagingConfiguration = null,
         CancellationToken cancellationToken = default);
@@ -264,7 +264,7 @@ public interface IFreshdeskTicketClient
     /// from the API can be paged this is async and iterating to the next
     /// entry may cause another API call if there are several pages.
     /// </returns>
-    IAsyncEnumerable<SatisfactionRating> GetTicketSatisfactionRatingsAsync(
+    public IAsyncEnumerable<SatisfactionRating> GetTicketSatisfactionRatingsAsync(
         long ticketId,
         IListPaginationConfiguration? pagingConfiguration = null,
         CancellationToken cancellationToken = default);
@@ -283,7 +283,7 @@ public interface IFreshdeskTicketClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The full ticket information</returns>
-    Task<ArchivedTicket> ViewArchiveTicketAsync(
+    public Task<ArchivedTicket> ViewArchiveTicketAsync(
         long ticketId,
         CancellationToken cancellationToken = default);
 
@@ -313,7 +313,7 @@ public interface IFreshdeskTicketClient
     /// from the API can be paged this is async and iterating to the next
     /// entry may cause another API call if there are several pages.
     /// </returns>
-    IAsyncEnumerable<ConversationEntry> GetArchiveTicketConversationsAsync(
+    public IAsyncEnumerable<ConversationEntry> GetArchiveTicketConversationsAsync(
         long ticketId,
         IListPaginationConfiguration? pagingConfiguration = null,
         CancellationToken cancellationToken = default);

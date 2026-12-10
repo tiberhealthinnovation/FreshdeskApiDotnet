@@ -20,7 +20,7 @@ public interface IFreshdeskRoleClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The full role information</returns>
-    Task<Role> ViewRoleAsync(
+    public Task<Role> ViewRoleAsync(
         long roleId,
         CancellationToken cancellationToken = default);
 
@@ -37,7 +37,7 @@ public interface IFreshdeskRoleClient
     /// The full set of roles, this request is paged and iterating to the
     /// next entry may cause a new API call to get the next page.
     /// </returns>
-    IAsyncEnumerable<Role> ListAllRolesAsync(
+    public IAsyncEnumerable<Role> ListAllRolesAsync(
         IListPaginationConfiguration? pagingConfiguration = null,
         CancellationToken cancellationToken = default);
 }

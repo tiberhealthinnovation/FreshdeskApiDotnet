@@ -22,7 +22,7 @@ public interface IFreshdeskContactClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The full contact information</returns>
-    Task<Contact> ViewContactAsync(
+    public Task<Contact> ViewContactAsync(
         long contactId,
         CancellationToken cancellationToken = default);
 
@@ -37,7 +37,7 @@ public interface IFreshdeskContactClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The newly created contact</returns>
-    Task<Contact> CreateContactAsync(
+    public Task<Contact> CreateContactAsync(
         ContactCreateRequest request,
         CancellationToken cancellationToken = default);
 
@@ -61,7 +61,7 @@ public interface IFreshdeskContactClient
     /// request is paged and iterating to the next entry may cause a new
     /// API call to get the next page.
     /// </returns>
-    IAsyncEnumerable<ListContact> ListAllContactsAsync(
+    public IAsyncEnumerable<ListContact> ListAllContactsAsync(
         ListAllContactsRequest request,
         IListPaginationConfiguration? pagingConfiguration = null,
         CancellationToken cancellationToken = default);
@@ -85,7 +85,7 @@ public interface IFreshdeskContactClient
     /// The filtered set of contact, this request is paged and iterating
     /// to the next entry may cause a new API call to get the next page.
     /// </returns>
-    IAsyncEnumerable<Contact> FilterContactsAsync(
+    public IAsyncEnumerable<Contact> FilterContactsAsync(
         string encodedQuery,
         IPageBasedPaginationConfiguration? pagingConfiguration = null,
         CancellationToken cancellationToken = default);
@@ -107,7 +107,7 @@ public interface IFreshdeskContactClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The newly updated contact</returns>
-    Task<Contact> UpdateContactAsync(
+    public Task<Contact> UpdateContactAsync(
         long contactId,
         UpdateContactRequest request,
         CancellationToken cancellationToken = default);
@@ -142,7 +142,7 @@ public interface IFreshdeskContactClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns></returns>
-    Task<Contact> MakeAgentAsync(
+    public Task<Contact> MakeAgentAsync(
         long contactId,
         MakeAgentRequest request,
         CancellationToken cancellationToken = default);
@@ -158,7 +158,7 @@ public interface IFreshdeskContactClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>A list of exported contacts</returns>
-    Task<ExportCsv> StartExportContactsAsync(
+    public Task<ExportCsv> StartExportContactsAsync(
         ContactsExportRequest request,
         CancellationToken cancellationToken = default);
 
@@ -173,7 +173,7 @@ public interface IFreshdeskContactClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The ExportCsv object which contains an export url to be used</returns>
-    Task<ExportCsv> GetExportStatusAsync(
+    public Task<ExportCsv> GetExportStatusAsync(
         ExportCsv export,
         CancellationToken cancellationToken = default);
 
@@ -188,7 +188,7 @@ public interface IFreshdeskContactClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The http response</returns>
-    Task MergeContactsAsync(
+    public Task MergeContactsAsync(
         MergeContactsRequest request,
         CancellationToken cancellationToken = default);
 
@@ -204,7 +204,7 @@ public interface IFreshdeskContactClient
     ///
     ///
     /// <param name="cancellationToken"></param>
-    Task DeleteContactAsync(
+    public Task DeleteContactAsync(
         long contactId,
         CancellationToken cancellationToken = default);
 
@@ -220,7 +220,7 @@ public interface IFreshdeskContactClient
     ///
     ///
     /// <param name="cancellationToken"></param>
-    Task RestoreContactAsync(
+    public Task RestoreContactAsync(
         long contactId,
         CancellationToken cancellationToken = default);
 
@@ -240,7 +240,7 @@ public interface IFreshdeskContactClient
     /// </param>
     ///
     /// <param name="cancellationToken"></param>
-    Task PermanentlyDeleteContactAsync(
+    public Task PermanentlyDeleteContactAsync(
         long contactId,
         bool force,
         CancellationToken cancellationToken = default);
@@ -255,7 +255,7 @@ public interface IFreshdeskContactClient
     /// </param>
     ///
     /// <param name="cancellationToken"></param>
-    Task SendInviteAsync(
+    public Task SendInviteAsync(
         long contactId,
         CancellationToken cancellationToken = default);
 }

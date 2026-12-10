@@ -21,7 +21,7 @@ public interface IFreshdeskCannedResponseClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The full canned response details</returns>
-    Task<CannedResponse> ViewCannedResponseAsync(
+    public Task<CannedResponse> ViewCannedResponseAsync(
         long cannedResponseId,
         CancellationToken cancellationToken = default);
 
@@ -41,7 +41,7 @@ public interface IFreshdeskCannedResponseClient
     /// Folder with id and title of the canned responses within it
     /// </returns>
 
-    Task<CannedResponseFolder> ListCannedResponsesInFolderAsync(
+    public Task<CannedResponseFolder> ListCannedResponsesInFolderAsync(
         long folderId,
         CancellationToken cancellationToken = default);
 
@@ -61,7 +61,7 @@ public interface IFreshdeskCannedResponseClient
     /// <returns>
     /// The detail of the canned responses contained in the folder.
     /// </returns>
-    IAsyncEnumerable<CannedResponse> GetDetailedCannedResponsesInFolderAsync(
+    public IAsyncEnumerable<CannedResponse> GetDetailedCannedResponsesInFolderAsync(
         long folderId,
         IListPaginationConfiguration? pagingConfiguration = null,
         CancellationToken cancellationToken = default);

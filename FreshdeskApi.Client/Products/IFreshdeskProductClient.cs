@@ -20,7 +20,7 @@ public interface IFreshdeskProductClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The full product information</returns>
-    Task<Product> ViewProductAsync(
+    public Task<Product> ViewProductAsync(
         long productId,
         CancellationToken cancellationToken = default);
 
@@ -37,7 +37,7 @@ public interface IFreshdeskProductClient
     /// The full set of products, this request is paged and iterating to the
     /// next entry may cause a new API call to get the next page.
     /// </returns>
-    IAsyncEnumerable<Product> ListAllProductsAsync(
+    public IAsyncEnumerable<Product> ListAllProductsAsync(
         IListPaginationConfiguration? pagingConfiguration = null,
         CancellationToken cancellationToken = default);
 }

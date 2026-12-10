@@ -2,7 +2,7 @@ namespace FreshdeskApi.Client.Pagination;
 
 public interface IPageBasedPaginationConfiguration : IPaginationConfiguration
 {
-    int StartingPage { get; }
+    public int StartingPage { get; }
 
-    int? PageSize { get; }
+    public int? PageSize { get; }
 }

@@ -20,7 +20,7 @@ public abstract class FreshdeskApiException : Exception, IDisposable
     public HttpResponseMessage Response { get; }
 
     public string? ResponseMessage { get; }
-    
+
     internal FreshdeskApiException(HttpResponseMessage response)
     {
         try

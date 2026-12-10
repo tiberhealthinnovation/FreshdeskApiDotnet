@@ -21,7 +21,7 @@ public interface IFreshdeskAgentClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The full agent information</returns>
-    Task<Agent> ViewAgentAsync(
+    public Task<Agent> ViewAgentAsync(
         long agentId,
         CancellationToken cancellationToken = default);
 
@@ -45,7 +45,7 @@ public interface IFreshdeskAgentClient
     /// request is paged and iterating to the next entry may cause a new
     /// API call to get the next page.
     /// </returns>
-    IAsyncEnumerable<Agent> ListAllAgentsAsync(
+    public IAsyncEnumerable<Agent> ListAllAgentsAsync(
         ListAllAgentsRequest request,
         IListPaginationConfiguration? pagingConfiguration = null,
         CancellationToken cancellationToken = default);
@@ -61,7 +61,7 @@ public interface IFreshdeskAgentClient
     /// </param>
     ///
     /// <param name="cancellationToken"></param>
-    Task DeleteAgentAsync(
+    public Task DeleteAgentAsync(
         long agentId,
         CancellationToken cancellationToken = default);
 
@@ -78,7 +78,7 @@ public interface IFreshdeskAgentClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The newly populated agent</returns>
-    Task<Agent> CreateAgentAsync(
+    public Task<Agent> CreateAgentAsync(
         CreateAgentRequest request,
         CancellationToken cancellationToken = default);
 }

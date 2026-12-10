@@ -14,6 +14,6 @@ public interface IFreshdeskMeClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The full agent information</returns>
-    Task<Models.Me> ViewMeAsync(
+    public Task<Models.Me> ViewMeAsync(
         CancellationToken cancellationToken = default);
 }

@@ -5,5 +5,5 @@ namespace FreshdeskApi.Client;
 
 public interface IRequestWithAdditionalMultipartFormDataContent
 {
-    IEnumerable<(HttpContent HttpContent, string Name)> GetAdditionalMultipartFormDataContent();
+    public IEnumerable<(HttpContent HttpContent, string Name)> GetAdditionalMultipartFormDataContent();
 }

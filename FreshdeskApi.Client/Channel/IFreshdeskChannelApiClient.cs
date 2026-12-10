@@ -8,16 +8,16 @@ namespace FreshdeskApi.Client.Channel;
 
 public interface IFreshdeskChannelApiClient
 {
-    Task<Ticket> CreateTicketAsync(
+    public Task<Ticket> CreateTicketAsync(
         ChannelCreateTicketRequest request,
         CancellationToken cancellationToken = default);
 
-    Task<ConversationEntry> CreateConversationAsync(
+    public Task<ConversationEntry> CreateConversationAsync(
         long ticketId,
         ChannelCreateReplyRequest request,
         CancellationToken cancellationToken = default);
 
-    Task<ConversationEntry> CreateNoteAsync(
+    public Task<ConversationEntry> CreateNoteAsync(
         long ticketId,
         ChannelCreateNoteRequest request,
         CancellationToken cancellationToken = default);

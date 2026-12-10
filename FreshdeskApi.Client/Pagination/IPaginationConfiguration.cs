@@ -25,10 +25,10 @@ public interface IPaginationConfiguration
     /// <summary>
     /// This event is invoked right after deserialization of the page
     /// </summary>
-    ProcessPageDelegate? BeforeProcessingPageAsync { get; }
+    public ProcessPageDelegate? BeforeProcessingPageAsync { get; }
 
     /// <summary>
     /// This event is invoked after processing of all items on given page
     /// </summary>
-    ProcessPageDelegate? ProcessedPageAsync { get; }
+    public ProcessPageDelegate? ProcessedPageAsync { get; }
 }

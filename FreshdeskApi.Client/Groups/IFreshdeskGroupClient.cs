@@ -21,7 +21,7 @@ public interface IFreshdeskGroupClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The full group information</returns>
-    Task<Group> ViewGroupAsync(
+    public Task<Group> ViewGroupAsync(
         long groupId,
         CancellationToken cancellationToken = default);
 
@@ -38,7 +38,7 @@ public interface IFreshdeskGroupClient
     /// The full set of groups, this request is paged and iterating to the
     /// next entry may cause a new API call to get the next page.
     /// </returns>
-    IAsyncEnumerable<Group> ListAllGroupsAsync(
+    public IAsyncEnumerable<Group> ListAllGroupsAsync(
         IListPaginationConfiguration? pagingConfiguration = null,
         CancellationToken cancellationToken = default);
 
@@ -57,7 +57,7 @@ public interface IFreshdeskGroupClient
     /// </param>
     ///
     /// <param name="cancellationToken"></param>
-    Task DeleteGroupAsync(
+    public Task DeleteGroupAsync(
         long groupId,
         CancellationToken cancellationToken = default);
 
@@ -74,7 +74,7 @@ public interface IFreshdeskGroupClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The newly created group</returns>
-    Task<Group> CreateGroupAsync(
+    public Task<Group> CreateGroupAsync(
         CreateGroupRequest request,
         CancellationToken cancellationToken = default);
 }

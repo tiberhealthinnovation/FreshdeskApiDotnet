@@ -23,7 +23,7 @@ public interface IFreshdeskCompaniesClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The full company information</returns>
-    Task<Company> ViewCompanyAsync(
+    public Task<Company> ViewCompanyAsync(
         long companyId,
         CancellationToken cancellationToken = default);
 
@@ -40,7 +40,7 @@ public interface IFreshdeskCompaniesClient
     /// The full set of companies, this request is paged and iterating to the
     /// next entry may cause a new API call to get the next page.
     /// </returns>
-    IAsyncEnumerable<Company> ListAllCompaniesAsync(
+    public IAsyncEnumerable<Company> ListAllCompaniesAsync(
         IListPaginationConfiguration? pagingConfiguration = null,
         CancellationToken cancellationToken = default);
 
@@ -65,7 +65,7 @@ public interface IFreshdeskCompaniesClient
     /// The filtered set of companies, this request is paged and iterating
     /// to the next entry may cause a new API call to get the next page.
     /// </returns>
-    IAsyncEnumerable<Company> FilterCompaniesAsync(
+    public IAsyncEnumerable<Company> FilterCompaniesAsync(
         string encodedQuery,
         PageBasedPaginationConfiguration? pagingConfiguration = null,
         CancellationToken cancellationToken = default);
@@ -81,7 +81,7 @@ public interface IFreshdeskCompaniesClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>Returns an ExportCsv which can be passed to GetExportStatusAsync to monitor the status of the export asynchronously</returns>
-    Task<ExportCsv> StartExportCompaniesAsync(
+    public Task<ExportCsv> StartExportCompaniesAsync(
         CompaniesExportRequest request,
         CancellationToken cancellationToken = default);
 
@@ -96,7 +96,7 @@ public interface IFreshdeskCompaniesClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The ExportCsv object which contains an export url to be used</returns>
-    Task<ExportCsv> GetExportStatusAsync(
+    public Task<ExportCsv> GetExportStatusAsync(
         ExportCsv export,
         CancellationToken cancellationToken = default);
 
@@ -118,7 +118,7 @@ public interface IFreshdeskCompaniesClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The newly updated company</returns>
-    Task<Company> UpdateCompanyAsync(
+    public Task<Company> UpdateCompanyAsync(
         long companyId,
         UpdateCompanyRequest request,
         CancellationToken cancellationToken = default);
@@ -136,7 +136,7 @@ public interface IFreshdeskCompaniesClient
     /// <param name="cancellationToken"></param>
     ///
     /// <returns>The newly updated company</returns>
-    Task<Company> CreateCompanyAsync(
+    public Task<Company> CreateCompanyAsync(
         CreateCompanyRequest request,
         CancellationToken cancellationToken = default);
 
@@ -151,7 +151,7 @@ public interface IFreshdeskCompaniesClient
     /// </param>
     ///
     /// <param name="cancellationToken"></param>
-    Task DeleteCompanyAsync(
+    public Task DeleteCompanyAsync(
         long companyId,
         CancellationToken cancellationToken = default);
 }
